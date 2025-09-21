@@ -1,0 +1,145 @@
+
+.container { 
+    max-width: 90%; 
+    margin: 0 auto; 
+    padding: 16px; }
+
+.headerContainer{
+    display: flex;
+    justify-content: center;
+}
+
+.searchField {
+    margin: 10px 0px;
+    font-size: 1.17em;
+    font-weight: bold;
+    text-align: center;
+
+    width: 100%;
+    height: 25px;
+
+    border: 2px solid #ababab;
+    border-radius: 10px; 
+}
+
+.grid {  /*grid doet, minmaal breedte item is 400px maar verdeeld over breedte; dus 1100px word 2x 550, 1200px word 3x 400*/
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+    gap: 10px; 
+
+}
+
+.card { 
+    display: flex;
+    background: rgb(226, 226, 226); 
+    border: 3px solid #ababab; 
+    border-radius: 10px; 
+    padding: 5px; 
+    height: 105px; /* maximale hoogte in pixels */
+
+    overflow-y: auto;  /* scrollen als de inhoud groter is */
+}
+
+.cardPicture  {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    flex-shrink: 0; /* als de omschrijvende text, nu 'p' langer is dan 1 regel.. dan word de foto minder breedt dan 100px, dit fixed dat.. */
+
+    background-color: #ccc; /* Grijze achtergrond als placeholder */
+    background-image: url(https://ps.w.org/replace-broken-images/assets/icon-256x256.png?rev=2561727);
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;   
+}
+
+.cardText {
+    display: flex;
+    flex-direction: column; /* Hoofd- en detailtekst onder elkaar */
+    justify-content: left;
+}
+
+.cardText h3 {
+    color: #222;
+    margin: 0px 10px;
+}
+
+.cardText p {
+    color: #222;
+    margin: 0px 10px;
+}
+
+.cardButtons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: auto; 
+  width: 30px;
+}
+
+.cardButtons button,
+.cardButtons input {
+  height: 22px;
+  width: 28px;
+  box-sizing: border-box;
+  font-size: 12px;
+  margin: 2px;
+  border: none;
+  border-radius: 20%;
+  text-align: center;
+}
+
+/* Input opmaak en pijltjes verbergen */
+.cardButtons input::-webkit-outer-spin-button,
+.cardButtons input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.cardButtons input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Ronde knoppen */
+.cardButtons .round {
+  height: 22px;
+  width: 28px;
+  border-radius: 20%;
+  font-size: 20px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardButtons .round.minus {
+  background-color: #ff6a5f; /* rood */
+}
+
+.cardButtons .round.plus {
+  background-color: #51b254; /* groen */
+}
+
+.cardButtons .round:hover {
+  opacity: 0.8;
+}
+
+/* Resetknop stijl */
+.cardButtons .reset {
+  display: flex;
+  align-items: center;   /* verticaal centreren */
+  justify-content: center; /* horizontaal centreren */
+  height: 22px;
+  width: 28px;
+  border-radius: 20%;
+  border: none;
+  background-color: #888;
+  color: white;
+  cursor: pointer;
+}
+
+.cardButtons .reset:hover {
+  background-color: #666;
+}
