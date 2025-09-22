@@ -91,8 +91,13 @@ Na 'api/search' voeg je parameters toe na '?' en meerdere splits je door '&'
 
 Dit moet je uitvoeren op de database voor de zoek functie
 
+
 ALTER TABLE products
   ADD COLUMN IF NOT EXISTS search_text text;
+
+
+
+CREATE EXTENSION unaccent;
 
 UPDATE products
 SET search_text = lower(
@@ -105,8 +110,15 @@ SET search_text = lower(
   )
 );
 
+
+
+CREATE EXTENSION pg_trgm;
+
 CREATE INDEX IF NOT EXISTS idx_products_search_text_trgm
   ON products USING GIN (search_text gin_trgm_ops);
+
+
+
 
 CREATE OR REPLACE FUNCTION update_search_text()
 RETURNS trigger AS $$

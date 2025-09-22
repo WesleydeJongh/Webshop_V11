@@ -48,7 +48,7 @@ export default function Home() {
 
 
   //// ---------------- WINKELMAND ACHTIGE DINGEN ----------------
-    // item quantity updaten per item, elke item heeft zijn eigen quantity (alleen als de quantity veranderd.)
+    // item quantity updaten per item, elke item heeft zijn eigen quantity (alleen als de quantity veranderd.) zodat je dit aantal direct kan toevoegen aan winkelmand
     const handleQuantityChange = (id, value) => {
     setQtyItems((prev) => ({
       ...prev,
